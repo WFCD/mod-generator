@@ -120,3 +120,4 @@ export const generate = async (options: GenerateModProps): Promise<Buffer<ArrayB
 };
 
 export type { Format, GenerateModProps };
+export default generate;
