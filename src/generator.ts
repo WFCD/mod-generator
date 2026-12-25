@@ -2,7 +2,7 @@ import { Canvas, loadImage } from 'skia-canvas';
 
 import { drawBackground, drawBottomFrame, drawFrame, drawText, padding, shadeImage, tintImage } from './drawers';
 import { modRarityMap, titleTextOptions } from './styling';
-import type { GenerateModProps } from './types';
+import type { Format, GenerateModProps } from './types';
 import * as utils from './utils';
 
 export const generateCollapsed = async (options: GenerateModProps): Promise<Buffer<ArrayBufferLike>> => {
@@ -73,7 +73,7 @@ export const generateCollapsed = async (options: GenerateModProps): Promise<Buff
  * @param {GenerateModProps} options Properties to use when creating mod image
  * @returns {Promise<Buffer<ArrayBufferLike>>}
  */
-const generate = async (options: GenerateModProps): Promise<Buffer<ArrayBufferLike>> => {
+export const generate = async (options: GenerateModProps): Promise<Buffer<ArrayBufferLike>> => {
   utils.registerFonts();
 
   // All values here should be percentages based on the background size and NOT on the canvas size.
@@ -119,4 +119,4 @@ const generate = async (options: GenerateModProps): Promise<Buffer<ArrayBufferLi
   return trimmed.toBufferSync(output ?? 'png');
 };
 
-export default generate;
+export type { Format, GenerateModProps };
