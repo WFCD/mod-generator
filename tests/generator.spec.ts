@@ -7,7 +7,7 @@ import type { Mod } from '@wfcd/items';
 import { find } from '@wfcd/items/utilities';
 import { describe, test } from 'mocha';
 
-import generate, { generateCollapsed } from '../src/generator.js';
+import { generate, generateCollapsed } from '../src/generator.js';
 import type { Format } from '../src/types.js';
 
 describe('Generate a mod', () => {
