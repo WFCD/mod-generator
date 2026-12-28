@@ -1,7 +1,30 @@
 import type { Mod } from '@wfcd/items';
 import type { ExportFormat, Image } from 'skia-canvas';
 
-export type Format = ExportFormat;
+const exhaustive =
+  <T>() =>
+  <U extends T[]>(
+    values: U & (Exclude<T, U[number]> extends never ? unknown : { missing: Exclude<T, U[number]> })
+  ): U =>
+    values;
+
+export const EXPORT_FORMATS = exhaustive<ExportFormat>()([
+  'png',
+  'jpg',
+  'jpeg',
+  'webp',
+  'raw',
+  'pdf',
+  'svg',
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'application/pdf',
+  'image/svg+xml',
+  'application/octet-stream',
+]);
+
+export type Format = (typeof EXPORT_FORMATS)[number];
 
 export interface Size {
   width: number;
