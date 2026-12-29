@@ -2,7 +2,7 @@ import { Canvas, loadImage } from 'skia-canvas';
 
 import { drawBackground, drawBottomFrame, drawFrame, drawText, padding, shadeImage, tintImage } from './drawers';
 import { modRarityMap, titleTextOptions } from './styling';
-import type { Format, GenerateModProps } from './types';
+import { EXPORT_FORMATS, type Format, type GenerateModProps } from './types';
 import * as utils from './utils';
 
 export const generateCollapsed = async (options: GenerateModProps): Promise<Buffer<ArrayBufferLike>> => {
@@ -119,5 +119,5 @@ export const generate = async (options: GenerateModProps): Promise<Buffer<ArrayB
   return trimmed.toBufferSync(output ?? 'png');
 };
 
-export type { Format, GenerateModProps };
+export { EXPORT_FORMATS, type Format, type GenerateModProps };
 export default generate;
